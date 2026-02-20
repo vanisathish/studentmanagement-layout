@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>home page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Inter;
+}
+
+body {
+    background-color: #f4f4f4;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background: #e9ecef;
+    border-bottom: 2px solid #ccc;
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo .icon {
+    width: 18px;
+    height: 18px;
+    background: #000;
+    border-radius: 3px;
+}
+
+.logo h2 {
+    font-size: 40px;
+    font-weight: 600;
+}
+
+/* Nav Links */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-size: 35px;
+    position: relative;
+}
+
+.nav-links a.active {
+    color: #1a5fd0;
+    border-bottom: 2px solid #1a5fd0;
+    padding-bottom: 4px;
+}
+
+/* Login Button */
+.login-btn {
+    padding: 8px 18px;
+    border: none;
+    background: #1a5fd0;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    font-size: 30px;
+}
+
+.login-btn:hover {
+    background: #174db0;
+}
+
+/* Mobile Menu Icon */
+.menu-toggle {
+    display: none;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* ===================== */
+/* ✅ MEDIA QUERY */
+/* ===================== */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background: #e9ecef;
+        width: 200px;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+        gap: 15px;
+        display: none;
+    }
+
+    .nav-links a,
+    .login-btn {
+        width: 100%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+}
+
+/*hero section */
+.hero {
+    height: 100vh;
+    background: url("Images (2)/Depth 6, Frame 5.jpg") no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.overlay {
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 80, 60, 0.6); /* green overlay */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.content {
+    max-width: 800px;
+    color: white;
+}
+
+.content h1 {
+    font-size: 48px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.content p {
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.content button {
+    background: linear-gradient(to right, #1e5799, #207cca);
+    color: white;
+    padding: 15px 35px;
+    border: none;
+    border-radius: 10px;
+    font-size: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.content button:hover {
+    opacity: 0.8;
+}
+
+/* ✅ Media Query for Tablet */
+@media (max-width: 992px) {
+    .content h1 {
+        font-size: 36px;
+    }
+
+    .content p {
+        font-size: 16px;
+    }
+}
+
+/* ✅ Media Query for Mobile */
+@media (max-width: 600px) {
+    .content h1 {
+        font-size: 26px;
+    }
+
+    .content p {
+        font-size: 14px;
+    }
+
+    .content button {
+        padding: 12px 25px;
+        font-size: 14px;
+    }
+}
+
+/*system advacntages*/
+.advantages {
+    padding: 70px 5%;
+    background-color: #f8f9fb;
+}
+
+.container {
+    max-width: 1300px;
+    margin: auto;
+}
+
+.advantages h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+    color: #1f2937;
+}
+
+.subtitle {
+    font-size: 30px;
+    color: #555;
+    margin-bottom: 50px;
+    max-width: 900px;
+}
+
+.card-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.card {
+    flex: 1;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    border: 2px solid #3b82f6;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card i {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #111;
+}
+
+.card h3 {
+    font-size: 30px;
+    margin-bottom: 15px;
+    color: #111827;
+}
+
+.card p {
+     font-size: 25px;
+    color: #4b5563;
+    line-height: 1.6;
+}
+
+/* ✅ Tablet */
+@media (max-width: 992px) {
+    .card-container {
+        flex-wrap: wrap;
+    }
+
+    .card {
+        flex: 0 0 48%;
+        margin-bottom: 20px;
+    }
+}
+
+/* ✅ Mobile */
+@media (max-width: 600px) {
+
+    .advantages h1 {
+        font-size: 28px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .card-container {
+        flex-direction: column;
+    }
+
+    .card {
+        width: 100%;
+    }
+}
+
+/*explore our modules */
+.modules {
+    padding: 70px 5%;
+    background-color: #f8f9fb;
+}
+
+.container {
+    max-width: 1300px;
+    margin: auto;
+}
+
+.modules h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+    color: #1f2937;
+}
+
+.subtitle {
+    font-size: 25px;
+    color: #555;
+    margin-bottom: 50px;
+    max-width: 900px;
+}
+
+.module-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.module-card {
+    flex: 1;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    border: 2px solid #3b82f6;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+}
+
+.module-card:hover {
+    transform: translateY(-5px);
+}
+
+.module-card i {
+    font-size: 26px;
+    margin-bottom: 20px;
+    color: #111;
+}
+
+.module-card h3 {
+    font-size: 35px;
+    margin-bottom: 15px;
+    color: #111827;
+}
+
+.module-card p {
+    font-size: 30px;
+    color: #4b5563;
+    line-height: 1.6;
+}
+
+/* ✅ Tablet View */
+@media (max-width: 992px) {
+    .module-container {
+        flex-wrap: wrap;
+    }
+
+    .module-card {
+        flex: 0 0 48%;
+        margin-bottom: 20px;
+    }
+}
+
+/* ✅ Mobile View */
+@media (max-width: 600px) {
+
+    .modules h1 {
+        font-size: 28px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .module-container {
+        flex-direction: column;
+    }
+
+    .module-card {
+        width: 100%;
+    }
+}
+
+/* footer */
+.footer {
+    background-color: #5c7ea5;
+    padding: 40px 20px;
+    text-align: center;
+    color: #ffffff;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 30px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.social-icons {
+    margin-bottom: 15px;
+}
+
+.social-icons a {
+    color: #ffffff;
+    margin: 0 10px;
+    font-size: 16px;
+    transition: 0.3s;
+    font-size: 25px;
+}
+
+.social-icons a:hover {
+    opacity: 0.7;
+}
+
+.copyright {
+    font-size: 30px;
+    opacity: 0.9;
+}
+
+/* ✅ Tablet */
+@media (max-width: 768px) {
+    .footer-links {
+        gap: 20px;
+    }
+}
+
+/* ✅ Mobile */
+@media (max-width: 480px) {
+    .footer-links {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .footer-links a {
+        font-size: 13px;
+    }
+
+    .social-icons a {
+        font-size: 14px;
+    }
+
+    .copyright {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+    
+    <header class="navbar">
+    <div class="logo">
+        <div class="icon"></div>
+        <h2>EduLink</h2>
+    </div>
+
+    <nav class="nav-links">
+        <a href="home.html" class="active">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="features.html">Features</a>
+        <a href="contact.html">Contact</a>
+        <button class="login-btn">Login</button>
+    </nav>
+
+    <!-- Mobile Menu Button -->
+    <div class="menu-toggle">&#9776;</div>
+</header>
+
+<!-- ===== HERO SECTION ===== -->
+ <section class="hero">
+        <div class="overlay">
+            <div class="content">
+                <h1>Smart Student Management Made Simple</h1>
+                <p>
+                    Manage students, attendance, exams, and fees easily 
+                    with one powerful system.
+                </p>
+                <a href="login.html">
+                <button>Get Started</button></a>
+            </div>
+        </div>
+    </section>
+
+<!--system advantages-->
+<section class="advantages">
+    <div class="container">
+        <h1>Our System's Advantages</h1>
+        <p class="subtitle">
+            Discover the benefits of using our student management system to streamline your academic 
+            administration and improve communication.
+        </p>
+
+        <div class="card-container">
+
+            <div class="card">
+                <i class="fa-solid fa-users"></i>
+                <h3>Centralized Student Data</h3>
+                <p>Keep all student information in one place for easy access and management.</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-calendar-days"></i>
+                <h3>Easy Attendance</h3>
+                <p>Streamline attendance tracking with digital tools and automated reports.</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-chart-column"></i>
+                <h3>Accurate Exam Management</h3>
+                <p>Manage exams, results, and grading efficiently with automated processes.</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-dollar-sign"></i>
+                <h3>Transparent Fee Monitoring</h3>
+                <p>Monitor fee payments, track outstanding balances, and generate reports.</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>Role-Based Access</h3>
+                <p>Control access levels for different users, ensuring data security and privacy.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!--explore our modules-->
+
+<section class="modules">
+    <div class="container">
+
+        <h1>Explore Our Modules</h1>
+        <p class="subtitle">
+            Our system offers a range of modules to cover all aspects of student management, 
+            from admissions to reporting.
+        </p>
+
+        <div class="module-container">
+
+            <div class="module-card">
+                <i class="fa-solid fa-users"></i>
+                <h3>Student Management</h3>
+                <p>Manage student records, admissions, and profiles efficiently.</p>
+            </div>
+
+            <div class="module-card">
+                <i class="fa-solid fa-calendar-days"></i>
+                <h3>Attendance Management</h3>
+                <p>Track student attendance, generate reports, and monitor trends.</p>
+            </div>
+
+            <div class="module-card">
+                <i class="fa-solid fa-chart-column"></i>
+                <h3>Exams & Results</h3>
+                <p>Create exams, publish results, and manage grading systems.</p>
+            </div>
+
+            <div class="module-card">
+                <i class="fa-solid fa-dollar-sign"></i>
+                <h3>Fees Management</h3>
+                <p>Manage fee structures, track payments, and generate financial reports.</p>
+            </div>
+
+            <div class="module-card">
+                <i class="fa-solid fa-user-tie"></i>
+                <h3>Teacher Management</h3>
+                <p>Manage teacher profiles, schedules, and assignments.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- footer-->
+ <footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-links">
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+        </div>
+
+        <div class="social-icons">
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+
+        <p class="copyright">
+            ©2024 EduHub. All rights reserved.
+        </p>
+
+    </div>
+</footer>
+</body>
+</html>

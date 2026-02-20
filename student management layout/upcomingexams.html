@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<style>
+
+    *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Inter;
+}
+
+    /* NAVBAR */
+.navbar{
+    background:#e5e7eb;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* Logo */
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo span{
+    color:#111827;
+    font-size: 40px;
+}
+
+/* Menu */
+.nav-links{
+    display:flex;
+    gap:35px;
+    align-items:center;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#1e3a8a;
+    font-weight:500;
+    font-size: 35px;
+}
+
+.login-btn{
+    background:linear-gradient(to right,#1e3a8a,#0f172a);
+    color:white;
+    padding:10px 20px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:bold;
+    font-size: 30px;
+}
+
+/* Hamburger (hidden by default) */
+.menu-toggle{
+    display:none;
+    font-size:26px;
+    cursor:pointer;
+}
+
+/* =======================
+   MEDIA QUERY
+======================= */
+
+/* Tablet */
+@media(max-width:992px){
+    .nav-links{
+        gap:20px;
+    }
+}
+
+/* Mobile */
+@media(max-width:768px){
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .nav-links{
+        position:absolute;
+        top:70px;
+        left:0;
+        width:100%;
+        background:#e5e7eb;
+        flex-direction:column;
+        gap:20px;
+        padding:20px 0;
+        display:none;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+}
+
+.page-container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Header Section */
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.header-section h1 {
+  font-size: 44px;
+  font-weight: 700;
+  color: #111820;
+}
+
+.create-btn {
+  background-color: #e3e6ea;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-size: 30px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+  transition: 0.3s ease;
+}
+
+.create-btn:hover {
+  background-color: #d6dade;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 40px;
+}
+
+.tab {
+  text-decoration: none;
+  font-size: 35px;
+  font-weight: 600;
+  color: #5f7fa3;
+  padding-bottom: 8px;
+  position: relative;
+}
+
+.tab::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: transparent;
+}
+
+.tab.active {
+  color: #111820;
+}
+
+.tab.active::after {
+  background-color: #dcdcdc;
+}
+
+@media (max-width: 768px) {
+
+  body {
+    padding: 20px;
+  }
+
+  .header-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .header-section h1 {
+    font-size: 30px;
+  }
+
+  .create-btn {
+    width: 100%;
+  }
+
+  .tabs {
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    font-size: 16px;
+  }
+}
+
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.page-title {
+  font-size: 35px;
+  margin-bottom: 30px;
+  color: #1b1f23;
+}
+
+/* Card */
+.exam-card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  border: 2px solid #3f6fa5;
+}
+
+/* Header */
+.table-header {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr 1fr 1.5fr 1.5fr;
+  padding: 18px 25px;
+  background: #eef2f6;
+  font-weight: 600;
+  border-bottom: 2px solid #3f6fa5;
+  font-size: 30px;
+}
+
+/* Rows */
+.table-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr 1fr 1.5fr 1.5fr;
+  padding: 25px;
+  border-bottom: 1px solid #e0e0e0;
+  align-items: center;
+  color: #456a92;
+  font-size: 35px;
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+/* Status badge */
+.status-badge {
+  background: #e3e7ec;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-weight: 500;
+  display: inline-block;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+/* Action link */
+.action-link {
+  text-decoration: none;
+  color: #456a92;
+  font-weight: 600;
+}
+
+/* ------------------ */
+/* 📱 Responsive Design */
+/* ------------------ */
+
+@media (max-width: 768px) {
+
+  body {
+    padding: 20px;
+  }
+
+  .table-header {
+    display: none;
+  }
+
+  .table-row {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    row-gap: 10px;
+
+  }
+
+  .table-row div {
+    display: flex;
+    justify-content: space-between;
+    font-size: 30px;
+  }
+
+  .table-row div::before {
+    content: attr(data-label);
+    font-weight: bold;
+    color: #333;
+  }
+
+  .status-badge {
+    padding: 6px 12px;
+  }
+
+}
+@media (max-width: 768px) {
+
+  body {
+    padding: 20px;
+  }
+
+  /* Hide table header */
+  .table-header {
+    display: none;
+  }
+
+  /* Stack each row */
+  .table-row {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    row-gap: 12px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    background: #ffffff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  }
+
+  /* Each cell becomes label + value */
+  .table-row div {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+  }
+
+  /* Show label from data-label */
+  .table-row div::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #333;
+  }
+
+  /* Make action link align properly */
+  .action-link {
+    font-size: 14px;
+  }
+
+  /* Adjust status badge */
+  .status-badge {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+}
+
+/* footer */
+.footer {
+    background-color: #5c7ea5;
+    padding: 40px 20px;
+    text-align: center;
+    color: #ffffff;
+    margin-top:60px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 30px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.social-icons {
+    margin-bottom: 15px;
+}
+
+.social-icons a {
+    color: #ffffff;
+    margin: 0 10px;
+    font-size: 16px;
+    transition: 0.3s;
+    font-size: 25px;
+}
+
+.social-icons a:hover {
+    opacity: 0.7;
+}
+
+.copyright {
+    font-size: 30px;
+    opacity: 0.9;
+}
+
+/* ✅ Tablet */
+@media (max-width: 768px) {
+    .footer-links {
+        gap: 20px;
+    }
+}
+
+/* ✅ Mobile */
+@media (max-width: 480px) {
+    .footer-links {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .footer-links a {
+        font-size: 13px;
+    }
+
+    .social-icons a {
+        font-size: 14px;
+    }
+
+    .copyright {
+        font-size: 12px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+    <nav class="navbar">
+
+    <div class="logo">
+        ⬛ <span>EduLink</span>
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="teachers.html">Teachers</a></li>
+        <li><a href="students.html">Students</a></li>
+        <li><a href="attendance.html">Attendance</a></li>
+        <li><a href="exams.html">Exams & Result</a></li>
+        <li><a href="fees.html">Fees</a></li>
+        <li><a href="settings.html">Settings</a></li>
+        
+        <li><a href="login.html" class="login-btn">Login</a></li>
+    </ul>
+
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+</nav>
+
+<script>
+function toggleMenu(){
+    document.getElementById("navLinks").classList.toggle("active");
+}
+</script>
+
+
+    <div class="page-header">
+    <div class="header-top">
+      <h1>Exams & Results</h1>
+      <button class="create-btn">Create Exam</button>
+    </div>
+
+    <div class="tabs">
+      <a href="upcomingexams.html" class="tab">Upcoming Exams</a>
+      <a href="pastexams.html" class="tab">Past Exams</a>
+      <a href="results.html" class="tab active">Results</a>
+    </div>
+  </div>
+  
+   <div class="container">
+
+    <h2 class="page-title">Upcoming Exams</h2>
+
+    <div class="exam-card">
+
+      <div class="table-header">
+        <div>Exam Name</div>
+        <div>Class</div>
+        <div>Section</div>
+        <div>Exam Date</div>
+        <div>Time</div>
+        <div>Status</div>
+        <div>Action</div>
+      </div>
+
+      <div class="table-row">
+        <div data-label="Exam Name">Midterm Exam</div>
+        <div data-label="Class">Grade 10</div>
+        <div data-label="Section">A</div>
+        <div data-label="Exam Date">2024-07-15</div>
+        <div data-label="Time">09:00 AM</div>
+        <div data-label="Status">
+          <span class="status-badge">Upcoming</span>
+        </div>
+        <div data-label="Action">
+          <a href="#" class="action-link">View details</a>
+        </div>
+      </div>
+
+      <div class="table-row">
+        <div data-label="Exam Name">Final Exam</div>
+        <div data-label="Class">Grade 11</div>
+        <div data-label="Section">B</div>
+        <div data-label="Exam Date">2024-07-16</div>
+        <div data-label="Time">10:00 AM</div>
+        <div data-label="Status">
+          <span class="status-badge">Tomorrow</span>
+        </div>
+        <div data-label="Action">
+          <a href="#" class="action-link">View details</a>
+        </div>
+      </div>
+
+      <div class="table-row">
+        <div data-label="Exam Name">Quarterly Exam</div>
+        <div data-label="Class">Grade 9</div>
+        <div data-label="Section">C</div>
+        <div data-label="Exam Date">2024-07-17</div>
+        <div data-label="Time">11:00 AM</div>
+        <div data-label="Status">
+          <span class="status-badge">This Week</span>
+        </div>
+        <div data-label="Action">
+          <a href="#" class="action-link">View details</a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+<!-- footer-->
+    <footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-links">
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+        </div>
+
+        <div class="social-icons">
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+
+        <p class="copyright">
+            ©2024 EduHub. All rights reserved.
+        </p>
+
+    </div>
+</footer>
+
+</body>
+</html>

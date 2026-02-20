@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dash board</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+   <style>
+
+/* Reset */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Inter;
+}
+
+/* Navbar */
+.navbar{
+    background:#e9ecef;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* Logo */
+.logo{
+    display:flex;
+    align-items:center;
+    font-size:30px;
+    font-weight:bold;
+}
+
+.logo span{
+    margin-left:10px;
+}
+
+/* Menu */
+.nav-links{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#1f4e79;
+    font-size:30px;
+}
+
+/* Login Button */
+.login-btn{
+    background:linear-gradient(to right,#2b5c8a,#1c3553);
+    color:black;
+    padding:10px 20px;
+    border-radius:10px;
+    text-decoration:none;
+    font-size: 30px;
+}
+
+/* Hamburger (hidden on desktop) */
+.hamburger{
+    display:none;
+    font-size:30px;
+    cursor:pointer;
+    
+}
+
+/* ========================= */
+/* 📱 Tablet & Mobile */
+/* ========================= */
+
+@media (max-width: 992px){
+
+    .nav-links{
+        position:absolute;
+        top:70px;
+        right:0;
+        background:#e9ecef;
+        width:100%;
+        flex-direction:column;
+        align-items:center;
+        gap:20px;
+        padding:20px 0;
+        display:none;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .hamburger{
+        display:block;
+    }
+}
+
+/* Header */
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:40px;
+}
+
+.header h1{
+    font-size:40px;
+    color:#111827;
+}
+
+.header p{
+    margin-top:8px;
+    color:#4b5563;
+    font-size: 20px;
+}
+
+.logout-btn{
+    background:#0f3b66;
+    color:white;
+    padding:12px 22px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+    box-shadow:0 5px 10px rgba(0,0,0,0.2);
+    font-size: 28px;
+}
+
+/* Cards */
+.cards{
+    display:flex;
+    gap:25px;
+    margin-bottom:60px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:#e5e7eb;
+    padding:25px;
+    border-radius:12px;
+    width:220px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    border:2px solid #1f4e79;
+}
+
+.card h3{
+    font-size:18px;
+    margin-bottom:15px;
+}
+
+.card h2{
+    font-size:32px;
+    font-weight:bold;
+}
+
+/* Quick Actions */
+.quick-actions h2{
+    margin-bottom:25px;
+}
+
+.actions{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.actions button{
+    padding:15px 25px;
+    border:none;
+    border-radius:12px;
+    background:#d1d5db;
+    cursor:pointer;
+    font-weight:600;
+    box-shadow:0 5px 10px rgba(0,0,0,0.15);
+    font-size: 30px;
+}
+
+.actions button:hover{
+    background:linear-gradient(to right, #1e3a8a, #0f172a);
+    color:white;
+}
+.actions .button{
+   background:linear-gradient(to right, #1e3a8a, #0f172a);
+    color:white;
+    font-size: 30px; 
+}
+
+/* ======================
+   MEDIA QUERY
+====================== */
+
+/* Tablet */
+@media (max-width:992px){
+    .cards{
+        justify-content:center;
+    }
+
+    .card{
+        width:45%;
+    }
+}
+
+/* Mobile */
+@media (max-width:600px){
+
+    body{
+        padding:20px;
+    }
+
+    .header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:20px;
+    }
+
+    .header h1{
+        font-size:28px;
+    }
+
+    .cards{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .card{
+        width:100%;
+    }
+
+    .actions{
+        flex-direction:column;
+    }
+
+    .actions button{
+        width:100%;
+    }
+}
+
+/* Container */
+.activity-container{
+    background:white;
+    padding:40px;
+    border-radius:12px;
+    max-width:700px;
+    margin-top :50px;
+}
+
+.activity-container h2{
+    font-size:45px;
+    margin-bottom:40px;
+    color:#111827;
+    font-weight: bolder;
+}
+
+/* Timeline */
+.timeline{
+    position:relative;
+    padding-left:50px;
+}
+
+.timeline::before{
+    content:"";
+    position:absolute;
+    left:18px;
+    top:10px;
+    width:3px;
+    height:100%;
+    background:#d1d5db;
+}
+
+/* Each Activity */
+.activity{
+    position:relative;
+    margin-bottom:50px;
+}
+
+.activity:last-child{
+    margin-bottom:0;
+}
+
+.icon{
+    position:absolute;
+    left:-50px;
+    top:0;
+    font-size:22px;
+    background:white;
+}
+
+/* Text */
+.activity h3{
+    font-size:35px;
+    margin-bottom:8px;
+    color:#111827;
+}
+
+.activity p{
+    color:#3b5b92;
+    font-size:30px;
+}
+
+/* ======================
+   MEDIA QUERY
+====================== */
+
+/* Tablet */
+@media (max-width:768px){
+    .activity-container{
+        padding:25px;
+    }
+
+    .activity-container h2{
+        font-size:26px;
+    }
+
+    .activity h3{
+        font-size:18px;
+    }
+
+    .activity p{
+        font-size:16px;
+    }
+}
+
+/* Mobile */
+@media (max-width:480px){
+
+    body{
+        padding:20px;
+    }
+
+    .timeline{
+        padding-left:35px;
+    }
+
+    .timeline::before{
+        left:12px;
+    }
+
+    .icon{
+        left:-35px;
+        font-size:18px;
+    }
+
+    .activity-container h2{
+        font-size:22px;
+    }
+}
+
+/* footer */
+.footer {
+    background-color: #5c7ea5;
+    padding: 40px 20px;
+    text-align: center;
+    color: #ffffff;
+    margin-top:60px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 30px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.social-icons {
+    margin-bottom: 15px;
+}
+
+.social-icons a {
+    color: #ffffff;
+    margin: 0 10px;
+    font-size: 16px;
+    transition: 0.3s;
+    font-size: 25px;
+}
+
+.social-icons a:hover {
+    opacity: 0.7;
+}
+
+.copyright {
+    font-size: 30px;
+    opacity: 0.9;
+}
+
+/* ✅ Tablet */
+@media (max-width: 768px) {
+    .footer-links {
+        gap: 20px;
+    }
+}
+
+/* ✅ Mobile */
+@media (max-width: 480px) {
+    .footer-links {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .footer-links a {
+        font-size: 13px;
+    }
+
+    .social-icons a {
+        font-size: 14px;
+    }
+
+    .copyright {
+        font-size: 12px;
+    }
+}
+
+
+</style>
+
+
+</head>
+<body>
+    
+    <nav class="navbar">
+
+    <div class="logo">
+        ⬛ <span>EduLink</span>
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="teachers.html">Teachers</a></li>
+        <li><a href="students.html">Students</a></li>
+        <li><a href="attendance.html">Attendance</a></li>
+        <li><a href="exams.html">Exams & Result</a></li>
+        <li><a href="fees.html">Fees</a></li>
+        <li><a href="settings.html">Settings</a></li>
+        
+        <li><a href="login.html" class="login-btn">Login</a></li>
+    </ul>
+
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+</nav>
+
+<script>
+function toggleMenu(){
+    document.getElementById("navLinks").classList.toggle("active");
+}
+</script>
+
+<!--dash board-->
+<div class="header">
+    <div>
+        <h1>Dashboard</h1>
+        <p>Welcome back, Sarah! Here's a quick overview of your school's activities.</p>
+    </div>
+    <a href="home.html">
+    <button class="logout-btn">Logout</button></a>
+</div>
+
+<div class="cards">
+    <div class="card">
+        <h3>Total Students</h3>
+        <h2>450</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Teachers</h3>
+        <h2>30</h2>
+    </div>
+
+    <div class="card">
+        <h3>Classes</h3>
+        <h2>15</h2>
+    </div>
+
+    <div class="card">
+        <h3>Attendance %</h3>
+        <h2>92%</h2>
+    </div>
+
+    <div class="card">
+        <h3>Fees Status</h3>
+        <h2>Paid</h2>
+    </div>
+</div>
+
+<div class="quick-actions">
+    <h2>Quick Actions</h2>
+
+    <div class="actions">
+        <button class="button">Add Student</button>
+        <button>Mark Attendance</button>
+        <button>View Reports</button>
+        <button>Add Teacher</button>
+        <button>Create Class</button>
+        <button>Generate Report</button>
+    </div>
+</div>
+
+<div class="activity-container">
+    <h2>Recent Activities</h2>
+
+    <div class="timeline">
+
+        <div class="activity">
+            <div class="icon">🎓</div>
+            <h3>New student enrolled</h3>
+            <p>Sophia Clark enrolled in Class 10A</p>
+        </div>
+
+        <div class="activity">
+            <div class="icon">👩‍🏫</div>
+            <h3>Teacher added</h3>
+            <p>Mr. David Miller joined the faculty</p>
+        </div>
+
+        <div class="activity">
+            <div class="icon">🏫</div>
+            <h3>Class created</h3>
+            <p>Class 10B created</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- footer-->
+    <footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-links">
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+        </div>
+
+        <div class="social-icons">
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+
+        <p class="copyright">
+            ©2024 EduHub. All rights reserved.
+        </p>
+
+    </div>
+</footer>
+
+
+    
+
+
+</body>
+</html>

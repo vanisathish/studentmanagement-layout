@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>features</title>
+
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Inter;
+}
+
+body {
+    background-color: #f4f4f4;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background: #e9ecef;
+    border-bottom: 2px solid #ccc;
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo .icon {
+    width: 18px;
+    height: 18px;
+    background: #000;
+    border-radius: 3px;
+}
+
+.logo h2 {
+    font-size: 40px;
+    font-weight: 600;
+}
+
+/* Nav Links */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-size: 35px;
+    position: relative;
+}
+
+.nav-links a.active {
+    color: #1a5fd0;
+    border-bottom: 2px solid #1a5fd0;
+    padding-bottom: 4px;
+}
+
+/* Login Button */
+.login-btn {
+    padding: 8px 18px;
+    border: none;
+    background: #1a5fd0;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    font-size: 30px;
+}
+
+.login-btn:hover {
+    background: #174db0;
+}
+
+/* Mobile Menu Icon */
+.menu-toggle {
+    display: none;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* ===================== */
+/* ✅ MEDIA QUERY */
+/* ===================== */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background: #e9ecef;
+        width: 200px;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+        gap: 15px;
+        display: none;
+    }
+
+    .nav-links a,
+    .login-btn {
+        width: 100%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+}
+
+/* Section Background */
+.features {
+    background-color: #e9ecef;
+    padding: 60px 20px;
+}
+
+/* Container */
+.container {
+   
+    margin: auto;
+}
+
+/* Heading */
+h1 {
+    font-size: 40px;
+    font-weight: bold;
+    color: #111;
+    margin-bottom: 20px;
+}
+
+/* Subtitle */
+.subtitle {
+    font-size: 25px;
+    color: #4a6fa5;
+    margin-bottom: 50px;
+    line-height: 1.6;
+}
+
+/* Feature Box */
+.feature-box {
+    margin-bottom: 40px;
+}
+
+.feature-box h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+    color: #111;
+}
+
+.feature-box p {
+    font-size: 28px;
+    color: #333;
+    line-height: 1.7;
+}
+
+/* ===================== */
+/* 📱 Media Query */
+/* ===================== */
+
+@media (max-width: 768px) {
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .subtitle {
+        font-size: 16px;
+    }
+
+    .feature-box h2 {
+        font-size: 22px;
+    }
+
+    .feature-box p {
+        font-size: 16px;
+    }
+
+    .features {
+        padding: 40px 15px;
+    }
+}
+
+/* footer */
+.footer {
+    background-color: #5c7ea5;
+    padding: 40px 20px;
+    text-align: center;
+    color: #ffffff;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 30px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.social-icons {
+    margin-bottom: 15px;
+}
+
+.social-icons a {
+    color: #ffffff;
+    margin: 0 10px;
+    font-size: 16px;
+    transition: 0.3s;
+    font-size: 25px;
+}
+
+.social-icons a:hover {
+    opacity: 0.7;
+}
+
+.copyright {
+    font-size: 30px;
+    opacity: 0.9;
+}
+
+/* ✅ Tablet */
+@media (max-width: 768px) {
+    .footer-links {
+        gap: 20px;
+    }
+}
+
+/* ✅ Mobile */
+@media (max-width: 480px) {
+    .footer-links {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .footer-links a {
+        font-size: 13px;
+    }
+
+    .social-icons a {
+        font-size: 14px;
+    }
+
+    .copyright {
+        font-size: 12px;
+    }
+}
+
+</style>
+</head>
+<body>
+    
+    <!--navbar-->
+    <header class="navbar">
+    <div class="logo">
+        <div class="icon"></div>
+        <h2>EduLink</h2>
+    </div>
+
+    <nav class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="about.html" >About Us</a>
+        <a href="features.html"  class="active">Features</a>
+        <a href="contact.html">Contact</a>
+        <button class="login-btn">Login</button>
+    </nav>
+
+    <!-- Mobile Menu Button -->
+    <div class="menu-toggle">&#9776;</div>
+</header>
+
+
+<section class="features">
+        <div class="container">
+            <h1>Key Features</h1>
+            <p class="subtitle">
+                Explore the core functionalities of our Student Management System 
+                designed to streamline academic administration and enhance 
+                communication within educational institutions.
+            </p>
+
+            <div class="feature-box">
+                <h2>Student Management</h2>
+                <p>
+                    Efficiently manage student records, including personal details, 
+                    enrollment history, and academic progress. Easily search, filter, 
+                    and update student information.
+                </p>
+            </div>
+
+            <div class="feature-box">
+                <h2>Attendance Tracking</h2>
+                <p>
+                    Monitor student attendance with a user-friendly interface. 
+                    Generate attendance reports and identify students with 
+                    attendance issues.
+                </p>
+            </div>
+
+            <div class="feature-box">
+            <h2>Exams & Results</h2>
+            <p>
+                Manage exams, schedule assessments, and publish results seamlessly. 
+                Provide students with access to their exam schedules and results.
+            </p>
+
+           </div>
+
+
+           <div class="feature-box">
+            <h2>Fees Management</h2>
+            <p>
+                Track and manage student fees, including payment history and 
+                outstanding balances. Generate fee reports and send reminders 
+                for overdue payments.
+            </p>
+           </div> 
+
+           <div class="feature-box">
+             <h2>Teacher Management</h2>
+            <p>
+                Manage teacher profiles, including contact information, 
+                qualifications, and assigned courses. Facilitate communication 
+                between teachers and administrators.
+            </p>
+           </div>
+
+            <div class="feature-box">
+                 <h2>Reports & Analytics</h2>
+            <p>
+                Generate comprehensive reports on student performance, attendance, 
+                fees, and other key metrics. Gain insights into institutional 
+                performance with visual analytics.
+            </p>
+            </div>
+
+          <div class="feature-box">
+            <h2>Role-Based Access</h2>
+            <p>
+                Control access to different features based on user roles, such as 
+                administrator, teacher, or student. Ensure data security and privacy 
+                with granular access controls.
+            </p>
+          </div>  
+
+        </div>
+    </section>
+
+
+     <!-- footer-->
+    <footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-links">
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+        </div>
+
+        <div class="social-icons">
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+
+        <p class="copyright">
+            ©2024 EduHub. All rights reserved.
+        </p>
+
+    </div>
+</footer>
+
+
+
+</body>
+</html>
